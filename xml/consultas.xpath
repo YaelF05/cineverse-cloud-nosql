@@ -1,0 +1,5 @@
+"Títulos 4K-HDR con audio es-MX:",
+/feed/movie[track[@res = '4K-HDR' and @lang = 'es-MX']]/@title/string()
+
+"Directores premiados en Sci-Fi:",
+/feed/movie[genre = 'Sci-Fi']/director[@award]/string()
