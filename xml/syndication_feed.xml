@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed>
+  <movie id="m01" title="Umbral" studio="Norte" year="2021" score="8.1">
+    <genre>Sci-Fi</genre><genre>Drama</genre><director award="Faro">Eva Sol</director>
+    <actor role="Ada">Luz Gil</actor><track res="4K-HDR" lang="es-MX"/>
+  </movie>
+  <movie id="m02" title="La orilla" studio="Marea" score="8.0">
+    <year>2022</year><genre>Drama</genre><director>Leo Paz</director>
+    <actor role="Mar">Inés Rey</actor>
+    <track res="4K-HDR" lang="en-US"/><track res="HD" lang="es-MX"/>
+  </movie>
+  <movie id="m03" title="Órbita" studio="Vector" year="2024" score="9.0">
+    <genre>Sci-Fi</genre><director award="Prisma">Noa Luz</director>
+    <actor role="Iris">Sol Rey</actor><track res="4K-HDR" lang="es-MX"/>
+  </movie>
+  <movie id="m04" title="Turno de noche" studio="Foco" year="2020" score="7.8">
+    <genre>Suspenso</genre><director>Iván Mar</director>
+    <actor role="Luis">Max Gil</actor><track res="HD" lang="es-MX"/>
+  </movie>
+  <movie id="m05" title="Sal de mar" studio="Delta" year="2023" score="8.4">
+    <genre>Drama</genre><director>Leo Paz</director>
+    <actor role="Ana">Inés Rey</actor><track res="HD" lang="es-MX"/>
+  </movie>
+  <movie id="m06" title="Bajo cero" studio="Norte" year="2019" score="8.2">
+    <genre>Suspenso</genre><director>Eva Sol</director>
+    <actor role="Teo">Max Gil</actor><track res="4K-HDR" lang="en-US"/>
+  </movie>
+  <movie id="m07" title="Tinta" studio="Foco" year="2022" score="7.9">
+    <genre>Drama</genre><director>Alba Sur</director>
+    <actor role="Paz">Luz Gil</actor><track res="HD" lang="es-MX"/>
+  </movie>
+  <movie id="m08" title="Otra luna" studio="Vector" score="8.5">
+    <year>2025</year><genre>Sci-Fi</genre><director>Noa Luz</director>
+    <actor role="Lía">Sol Rey</actor><track res="HD" lang="en-US"/>
+  </movie>
+  <movie id="m09" title="La visita" studio="Delta" year="2018" score="7.7">
+    <genre>Comedia</genre><director>Alba Sur</director>
+    <actor role="Ruy">Max Gil</actor><track res="HD" lang="es-MX"/>
+  </movie>
+  <movie id="m10" title="Kilómetro sur" studio="Marea" year="2020" score="8.3">
+    <genre>Drama</genre><director>Iván Mar</director>
+    <actor role="Eva">Inés Rey</actor><track res="HD" lang="es-MX"/>
+  </movie>
+  <movie id="m11" title="Señal de vuelta" studio="Vector" year="2026" score="8.8">
+    <genre>Sci-Fi</genre><director>Noa Luz</director>
+    <actor role="Vera">Sol Rey</actor><track res="4K-HDR" lang="es-MX"/>
+  </movie>
+  <movie id="m12" title="El límite" studio="Norte" year="2026" score="7.5">
+    <genre>Drama</genre><director award="Sur">Eva Sol</director>
+    <actor role="Ari">Luz Gil</actor><track res="HD" lang="es-MX"/>
+  </movie>
+</feed>
