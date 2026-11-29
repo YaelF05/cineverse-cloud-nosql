@@ -1,0 +1,36 @@
+services:
+  mongo:
+    image: mongo:7.0
+    ports:
+      - "127.0.0.1:27028:27017"
+    working_dir: /repo
+    volumes:
+      - mongo_data:/data/db
+      - ./mongo:/repo/mongo:ro
+      - ./build:/repo/build:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  neo4j:
+    image: neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:?Define NEO4J_PASSWORD}"
+      NEO4J_initial_dbms_default__database: cineverse-graph
+      NEO4J_server_bolt_advertised__address: localhost:17687
+    ports:
+      - "127.0.0.1:17474:7474"
+      - "127.0.0.1:17687:7687"
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -a bolt://localhost:7687 -u neo4j -p \"$${NEO4J_AUTH#*/}\" -d cineverse-graph 'RETURN 1'"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+
+volumes:
+  mongo_data:
+  neo4j_data:
