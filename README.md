@@ -8,7 +8,6 @@ Cada motor resuelve uno de los problemas del sistema relacional original:
 | Metadatos XML heterogéneos de las distribuidoras | BaseX (XPath y XQuery) | Consulta el feed y lo transforma a JSON limpio. |
 | Latencia en la ficha de películas y en la telemetría | MongoDB | Guarda el catálogo con reparto y pistas embebidos, y las sesiones de reproducción. |
 | Recomendaciones sociales recursivas | Neo4j | Recomienda películas calificadas por amigos y calcula caminos entre usuarios. |
-| Límite de escalabilidad horizontal | Análisis escrito | Propone shard key, replica set y matriz CAP. |
 
 ## Estructura del repositorio
 
@@ -165,19 +164,6 @@ Para la captura visual, abre `http://localhost:17474`, conecta con
 `cineverse-graph`. Ejecuta `:param user_id => 'u01'` y después la consulta de
 `neo4j/recomendaciones.cypher` con `PROFILE` delante de `MATCH`. La captura del
 plan está en `evidencias/neo4j-profile.png`.
-
-## 5. Módulo 4: Distribución, escalabilidad y CAP
-
-El análisis está en `docs/analisis-tecnico.md` y no requiere desplegar un
-clúster. Cubre tres puntos:
-
-- **Shard key:** compara `{ started_at: 1 }` con `{ country: 1, user_id: "hashed" }`
-  y elige la segunda para evitar que las escrituras nuevas se concentren en un
-  solo shard.
-- **Replica set de tres nodos:** explica el papel de `writeConcern: { w: "majority" }`
-  y la elección automática de un nuevo primario.
-- **Matriz CAP:** catálogo y streaming como AP con BASE; facturación y licencias
-  como CP con ACID.
 
 ## Evidencias
 
