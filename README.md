@@ -36,7 +36,10 @@ cineverse-cloud-nosql/
 │   ├── analisis-tecnico.md   # Shard key, replica set y matriz CAP
 │   └── distribucion.md       # Resumen de distribución y CAP
 └── evidencias/
-    └── mongo-explain.json    # explain("executionStats") del índice compuesto
+    ├── mongo-explain.json         # explain("executionStats") del índice compuesto
+    ├── neo4j-recomendaciones.txt  # PROFILE de la recomendación social
+    ├── neo4j-camino.txt           # PROFILE del camino mínimo
+    └── neo4j-profile.png          # Captura del plan en Neo4j Browser
 ```
 
 ## Requisitos
@@ -153,23 +156,26 @@ El camino mínimo de Ana a Fede es `u01 → u02 → u04 → u05 → u06`, con 4 
 
 ### Planes de ejecución con PROFILE
 
-Para ver el plan de ejecución de cada consulta, antepón `PROFILE`:
-
 ```bash
-{ printf 'PROFILE '; cat neo4j/recomendaciones.cypher; } | cypher -P "{user_id:'u01'}"
-{ printf 'PROFILE '; cat neo4j/camino.cypher; } | cypher
+{ printf 'PROFILE '; cat neo4j/recomendaciones.cypher; } |
+  cypher -P "{user_id:'u01'}" > evidencias/neo4j-recomendaciones.txt
+
+{ printf 'PROFILE '; cat neo4j/camino.cypher; } |
+  cypher > evidencias/neo4j-camino.txt
 ```
 
-También puedes verlo de forma gráfica en Neo4j Browser. Abre
-`http://localhost:17474`, conecta con `bolt://localhost:17687`, usuario `neo4j`
-y la contraseña de `.env`, y selecciona `cineverse-graph`. Ejecuta
-`:param user_id => 'u01'` y después la consulta de
+Para la captura visual se usó Neo4j Browser en `http://localhost:17474`,
+conectado a `bolt://localhost:17687` con la base `cineverse-graph`. Primero se
+ejecuta `:param user_id => 'u01'` y después la consulta de
 `neo4j/recomendaciones.cypher` con `PROFILE` delante de `MATCH`.
 
 ## Evidencias
 
-`evidencias/mongo-explain.json` contiene los planes `before` y `after` de la
-consulta de sesiones. En `executionStats` se observa el cambio de `COLLSCAN` a
-`IXSCAN` y de 1,000 documentos examinados a 10.
+| Archivo | Contenido |
+|---|---|
+| `evidencias/mongo-explain.json` | Planes `before` y `after` del índice compuesto: de `COLLSCAN` con 1,000 documentos examinados a `IXSCAN` con 10. |
+| `evidencias/neo4j-recomendaciones.txt` | Resultado y `PROFILE` de la recomendación social. |
+| `evidencias/neo4j-camino.txt` | Resultado y `PROFILE` del camino mínimo. |
+| `evidencias/neo4j-profile.png` | Captura del plan de la recomendación social en Neo4j Browser. |
 
 Para detener los servicios y conservar los datos: `docker compose stop`.
