@@ -173,3 +173,71 @@ consulta de sesiones. En `executionStats` se observa el cambio de `COLLSCAN` a
 `IXSCAN` y de 1,000 documentos examinados a 10.
 
 Para detener los servicios y conservar los datos: `docker compose stop`.
+
+## 5. Módulo 5: Integración funcional y demostración local
+
+Integra los modelos de datos semiestructurados (XML), documentales (MongoDB) y orientados a grafos (Neo4j) de CineVerse Cloud mediante un script *End-to-End* desarrollado en Python.
+
+### Arquitectura de integración
+
+```mermaid
+flowchart TD
+    A[xml/syndication_feed.xml] --> B[integration/integrar.py]
+    B --> C[MongoDB: media_catalog]
+    B --> D[Neo4j: Movie y relaciones]
+    D --> E[Consulta de recomendación social]
+    E --> F[Resultados en consola]
+```
+
+### Implementación
+
+1. El script `integration/integrar.py` extrae la película `m11` (*Señal de vuelta*) del archivo `xml/syndication_feed.xml`.
+2. La información se transforma en un diccionario que conserva la estructura documental definida en el Módulo 2 (`media_catalog`).
+3. Se almacena la ficha de la película en MongoDB y se crea su representación (`:Movie` y relaciones) en Neo4j.
+4. Para comprobar el funcionamiento de la recomendación social, se registra una interacción simulada del usuario Beto con una calificación de `5`.
+5. Finalmente, se reutiliza la consulta Cypher del Módulo 3 (`neo4j/recomendaciones.cypher`) para obtener en consola las recomendaciones actualizadas de Ana (`u01`).
+
+### Decisiones de modelado
+
+#### MongoDB
+
+- El reparto y las especificaciones técnicas se almacenan como documentos embebidos porque forman parte de la ficha de la película y se consultan conjuntamente.
+- Las sesiones de reproducción utilizan referencias a los identificadores de usuarios y películas, evitando duplicar información del catálogo.
+
+#### Neo4j
+
+- Los usuarios, películas, directores y géneros se representan como nodos independientes conectados mediante relaciones (`FOLLOWS`, `WATCHED`, `RATED`, `DIRECTED`, `IN_GENRE`).
+- Este modelo permite recorrer las conexiones sociales de forma directa para calcular recomendaciones colaborativas.
+
+#### Persistencia políglota
+
+- MongoDB almacena y recupera las fichas documentales completas, mientras que Neo4j resuelve el recorrido de relaciones sociales.
+- Ambos motores conservan el identificador `m11` como referencia común de la película.
+
+### Ejecución
+
+Requiere haber configurado previamente el archivo `.env`, levantado los servicios con Docker y cargado los datos iniciales de los Módulos 1, 2 y 3.
+
+Desde la raíz del repositorio en **Bash / Zsh**:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r integration/requirements.txt
+python integration/integrar.py
+```
+
+En **Windows (PowerShell)**:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r integration/requirements.txt
+.\.venv\Scripts\python.exe integration/integrar.py
+```
+
+### Limitaciones
+
+- La integración se ejecuta en un entorno local.
+- Las operaciones utilizan `upsert` (MongoDB) y `MERGE` (Neo4j) para garantizar idempotencia y evitar duplicados durante ejecuciones sucesivas.
+- No se implementa una transacción distribuida entre MongoDB y Neo4j; en caso de una falla parcial, basta con volver a ejecutar `integration/integrar.py`.
+
