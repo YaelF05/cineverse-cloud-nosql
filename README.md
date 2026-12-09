@@ -33,8 +33,10 @@ cineverse-cloud-nosql/
 │   └── integrar.py           # Script de integración de extremo a extremo
 ├── docs/
 │   ├── modelo-documental.md  # Embebido frente a referencia en MongoDB
-│   └── analisis-tecnico.md   # Shard key, replica set y matriz CAP
-└── evidencias/               # Salidas de explain y PROFILE
+│   ├── analisis-tecnico.md   # Shard key, replica set y matriz CAP
+│   └── distribucion.md       # Resumen de distribución y CAP
+└── evidencias/
+    └── mongo-explain.json    # explain("executionStats") del índice compuesto
 ```
 
 ## Requisitos
@@ -151,27 +153,23 @@ El camino mínimo de Ana a Fede es `u01 → u02 → u04 → u05 → u06`, con 4 
 
 ### Planes de ejecución con PROFILE
 
-```bash
-{ printf 'PROFILE '; cat neo4j/recomendaciones.cypher; } |
-  cypher -P "{user_id:'u01'}" > evidencias/neo4j-recomendaciones.txt
+Para ver el plan de ejecución de cada consulta, antepón `PROFILE`:
 
-{ printf 'PROFILE '; cat neo4j/camino.cypher; } |
-  cypher > evidencias/neo4j-camino.txt
+```bash
+{ printf 'PROFILE '; cat neo4j/recomendaciones.cypher; } | cypher -P "{user_id:'u01'}"
+{ printf 'PROFILE '; cat neo4j/camino.cypher; } | cypher
 ```
 
-Para la captura visual, abre `http://localhost:17474`, conecta con
-`bolt://localhost:17687`, usuario `neo4j` y la contraseña de `.env`, y selecciona
-`cineverse-graph`. Ejecuta `:param user_id => 'u01'` y después la consulta de
-`neo4j/recomendaciones.cypher` con `PROFILE` delante de `MATCH`. La captura del
-plan está en `evidencias/neo4j-profile.png`.
+También puedes verlo de forma gráfica en Neo4j Browser. Abre
+`http://localhost:17474`, conecta con `bolt://localhost:17687`, usuario `neo4j`
+y la contraseña de `.env`, y selecciona `cineverse-graph`. Ejecuta
+`:param user_id => 'u01'` y después la consulta de
+`neo4j/recomendaciones.cypher` con `PROFILE` delante de `MATCH`.
 
 ## Evidencias
 
-| Archivo | Contenido |
-|---|---|
-| `evidencias/mongo-explain.json` | Planes `before` y `after` del índice compuesto. |
-| `evidencias/neo4j-recomendaciones.txt` | `PROFILE` de la recomendación social. |
-| `evidencias/neo4j-camino.txt` | `PROFILE` del camino mínimo. |
-| `evidencias/neo4j-profile.png` | Captura del plan en Neo4j Browser. |
+`evidencias/mongo-explain.json` contiene los planes `before` y `after` de la
+consulta de sesiones. En `executionStats` se observa el cambio de `COLLSCAN` a
+`IXSCAN` y de 1,000 documentos examinados a 10.
 
 Para detener los servicios y conservar los datos: `docker compose stop`.
